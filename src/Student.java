@@ -1,6 +1,6 @@
 public class Student {
 
-    // Private fields (data hiding)
+   
     private String name;
     private String id;
     private String major;
@@ -50,7 +50,7 @@ public class Student {
     }
 
     public void setGpa(double gpa) {
-        // Validation: GPA must be in the range 0.0 - 4.0
+        
         if (gpa >= 0.0 && gpa <= 4.0) {
             this.gpa = gpa;
         } else {
