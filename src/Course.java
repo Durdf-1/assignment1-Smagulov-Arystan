@@ -1,10 +1,16 @@
+/**
+ * Represents a course that contains an array of Student objects.
+ * This is a composition relationship: a Course owns its array of Students.
+ */
 public class Course {
 
     private String courseName;
     private String instructor;
-    private Student[] students;   
+    private Student[] students;   // composition: Course "has" Students
 
-   
+    /**
+     * Creates a course with a fixed number of student slots.
+     */
     public Course(String courseName, String instructor, int size) {
         this.courseName = courseName;
         this.instructor = instructor;
@@ -23,8 +29,18 @@ public class Course {
         return instructor;
     }
 
+    public void setCourseName(String courseName) {
+        this.courseName = courseName;
+    }
 
-  
+    public void setInstructor(String instructor) {
+        this.instructor = instructor;
+    }
+
+    /**
+     * Inserts a student into the given slot of the array.
+     * Checks for invalid index, null student, and an already occupied slot.
+     */
     public void addStudent(Student s, int index) {
         if (s == null) {
             System.out.println("Error: cannot add a null student.");
@@ -41,8 +57,9 @@ public class Course {
         students[index] = s;
     }
 
-
-  
+    /**
+     * Returns the average GPA of all enrolled students, or 0.0 if there are none.
+     */
     public double courseAverageGPA() {
         double sum = 0.0;
         int count = 0;
@@ -55,9 +72,9 @@ public class Course {
         return count == 0 ? 0.0 : sum / count;
     }
 
-
-
-  
+    /**
+     * Returns the student with the most credits, or null if the course is empty.
+     */
     public Student highestCreditStudent() {
         Student best = null;
         for (Student s : students) {
@@ -68,7 +85,7 @@ public class Course {
         return best;
     }
 
-   
+    @Override
     public String toString() {
         int enrolled = 0;
         for (Student s : students) {
@@ -80,6 +97,6 @@ public class Course {
                 + ", instructor=" + instructor
                 + ", capacity=" + students.length
                 + ", enrolled=" + enrolled
-                + ", averageGPA=" + String.format("%.2f", courseAverageGPA()) + "]";
+                + ", averageGPA=" + String.format(java.util.Locale.US, "%.2f", courseAverageGPA()) + "]";
     }
 }

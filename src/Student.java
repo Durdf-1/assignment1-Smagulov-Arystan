@@ -1,14 +1,19 @@
+/**
+ * Represents a student with basic academic information.
+ * All fields are private (encapsulation); access is through getters and setters.
+ */
 public class Student {
 
-   
+    // Private fields (data hiding)
     private String name;
     private String id;
     private String major;
     private double gpa;
     private int credits;
 
-
-  
+    /**
+     * Creates a student. GPA and credits start at 0.
+     */
     public Student(String name, String id, String major) {
         this.name = name;
         this.id = id;
@@ -17,9 +22,7 @@ public class Student {
         this.credits = 0;
     }
 
-
-
-  
+    // ----- Getters and setters -----
 
     public String getName() {
         return name;
@@ -50,7 +53,7 @@ public class Student {
     }
 
     public void setGpa(double gpa) {
-        
+        // Validation: GPA must be in the range 0.0 - 4.0
         if (gpa >= 0.0 && gpa <= 4.0) {
             this.gpa = gpa;
         } else {
@@ -70,10 +73,11 @@ public class Student {
         }
     }
 
-    
+    // ----- Utility methods -----
 
-
-  
+    /**
+     * Adds earned credits to the student's total.
+     */
     public void addCredits(int c) {
         if (c > 0) {
             credits += c;
@@ -82,29 +86,26 @@ public class Student {
         }
     }
 
-
-
-
-  
+    /**
+     * Updates the student's GPA (validated by setGpa).
+     */
     public void updateGPA(double newGPA) {
         setGpa(newGPA);
     }
 
-    
-
-
-
+    /**
+     * Returns true if the student is an honors student (GPA >= 3.5).
+     */
     public boolean isHonors() {
         return gpa >= 3.5;
     }
 
-
-  
+    @Override
     public String toString() {
         return "Student[name=" + name
                 + ", id=" + id
                 + ", major=" + major
-                + ", gpa=" + String.format("%.2f", gpa)
+                + ", gpa=" + String.format(java.util.Locale.US, "%.2f", gpa)
                 + ", credits=" + credits
                 + ", honors=" + (isHonors() ? "yes" : "no") + "]";
     }

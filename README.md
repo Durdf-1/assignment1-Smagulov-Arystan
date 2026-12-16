@@ -2,58 +2,72 @@
 
 ## A. Project Overview
 
-This project is a small Java program that manages students and courses. It applies:
-- **Encapsulation**: all fields are `private`, accessed through getters and setters.
-- **Composition**: `Course` contains an array of `Student` objects.
-- **Arrays of objects**: `Main` processes an array of students (top GPA, honors count, total credits).
-- **Validation and error handling**: invalid GPA, negative credits, and bad array indexes are rejected with messages.
+This Java console application demonstrates object-oriented programming concepts through a simple student-management system. The `Student` class represents an individual student, while the `Course` class owns an array of `Student` objects. The program creates and updates students, stores them in a course, calculates course statistics, and processes a student array.
 
-Files:
-- `src/Student.java`: the Student class (fields, constructor, methods, `toString`).
-- `src/Course.java`: the Course class (array composition, average GPA, highest-credit student).
-- `src/Main.java`: the driver program and the static array-processing methods.
+The project applies Java classes and objects, constructors, encapsulation, getters and setters, conditionals, loops, arrays of objects, composition, and string representation through `toString()`.
 
 ## B. Class Descriptions
 
-### Student
-- **Fields:** `name`, `id`, `major`, `gpa`, `credits`. All are private.
-- **Constructor:** takes `name`, `id`, `major`; sets `gpa = 0.0` and `credits = 0`.
-- **Methods:**
-  - getters and setters for all fields (`setGpa` and `setCredits` validate their input);
-  - `addCredits(int c)`: adds credits if `c > 0`;
-  - `updateGPA(double newGPA)`: sets the GPA through the validated setter;
-  - `isHonors()`: returns `true` if `gpa >= 3.5`;
-  - `toString()`: returns a readable summary of the student.
+### `Student`
 
-### Course
-- **Fields:** `courseName`, `instructor`, `students[]` (array of `Student`).
-- **Composition:** a `Course` owns its `Student[]` array. Students are created outside and inserted into the course, so the course "has" students.
-- **Constructor:** takes `courseName`, `instructor`, and the array size.
-- **Methods:**
-  - `addStudent(Student s, int index)`: inserts into the array, checking for null, out-of-range index, and occupied slots;
-  - `courseAverageGPA()`: average GPA of enrolled students (0.0 if none);
-  - `highestCreditStudent()`: student with the most credits (or `null`);
-  - `toString()`: course summary.
+The `Student` class has private fields for `name`, `id`, `major`, `gpa`, and `credits`. Its constructor accepts name, ID, and major, and initializes GPA to `0.0` and credits to `0`.
 
-## C. Instructions to Compile and Run
+Public getters and setters provide controlled access to every field. GPA and credits validation prevents invalid state: GPA must be between `0.0` and `4.0`, and credits cannot be negative. `addCredits()` adds positive earned credits, `updateGPA()` updates the GPA, `isHonors()` checks for a GPA of at least `3.5`, and `toString()` provides a textual student summary.
 
-From the `src` folder:
+### `Course`
+
+The `Course` class has private fields for `courseName`, `instructor`, and a fixed-size `Student[]` array. This is a composition relationship because the course owns the array of student objects.
+
+`addStudent()` validates the student, array index, and occupied slots. `courseAverageGPA()` calculates the average GPA of enrolled students, `highestCreditStudent()` finds the student with the most credits, and `toString()` summarizes course details.
+
+### `Main`
+
+`Main` creates five students, updates GPAs and credits, prints details, creates a course, and inserts students. It also contains the required static array-processing methods:
+
+- `getTopStudent(Student[] arr)` - highest GPA
+- `countHonors(Student[] arr)` - number of honors students
+- `totalCredits(Student[] arr)` - sum of all earned credits
+
+The methods also handle empty or `null` arrays and ignore `null` student entries.
+
+## C. Repository Structure
+
+```text
+assignment1-student-management/
+├── src/
+│   ├── Student.java
+│   ├── Course.java
+│   └── Main.java
+├── docs/
+│   └── screenshots/
+├── README.md
+└── .gitignore
+```
+
+## D. Compile and Run
+
+From the repository root:
 
 ```bash
-cd src
+javac -d out src/*.java
+java -cp out Main
+```
+
+For a source-only workflow, from the `src` directory:
+
+```bash
 javac *.java
 java Main
 ```
 
-## D. Screenshots
+## E. Screenshots
 
-<!-- Add screenshots of the program output to docs/screenshots/ and reference them here, e.g.: -->
-<!-- ![Student details](docs/screenshots/output1.png) -->
+![Program output](docs/screenshots/program-output.png)
 
-_TODO: add screenshots of the program output._
+The screenshot shows student details, course summary, error-handling checks, and the three array-processing results.
 
-## E. Reflection
+## F. Reflection
 
-<!-- Write 1-2 paragraphs in your own words: what you learned, challenges you faced, and the benefits of encapsulation and OOP. -->
+This project strengthened my understanding of Java classes, constructors, access modifiers, and the relationship between objects. I learned how private fields and public methods form an encapsulation boundary that prevents other classes from corrupting an object's state. Implementing validation in setters and utility methods was useful for handling invalid GPAs and negative credits.
 
-_TODO: write your reflection._
+The main challenge was coordinating array indices and course enrollment while safely handling full, invalid, and occupied positions. Encapsulation and composition made the design easier to maintain because each class was responsible for its own data and behavior. Arrays of objects also showed how loops and conditions can produce useful calculations across related objects.
