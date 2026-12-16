@@ -68,6 +68,6 @@ The screenshot shows student details, course summary, error-handling checks, and
 
 ## F. Reflection
 
-This project strengthened my understanding of Java classes, constructors, access modifiers, and the relationship between objects. I learned how private fields and public methods form an encapsulation boundary that prevents other classes from corrupting an object's state. Implementing validation in setters and utility methods was useful for handling invalid GPAs and negative credits.
+Working on this project helped me understand how Java classes and objects interact in a complete program. I used constructors to initialize student data, private fields with getters and setters to protect the object state, and array-processing methods to calculate results. The validation for GPA and credits showed me why it is important to check input before changing the state of an object.
 
-The main challenge was coordinating array indices and course enrollment while safely handling full, invalid, and occupied positions. Encapsulation and composition made the design easier to maintain because each class was responsible for its own data and behavior. Arrays of objects also showed how loops and conditions can produce useful calculations across related objects.
+The most difficult part was coordinating course array indexes and handling cases such as occupied slots or invalid indexes. Encapsulation made it easier to identify the responsibility of each class, while composition showed how a course can contain and work with student objects. Overall, this assignment improved my understanding of loops, arrays, method design, and object-oriented programming in Java.

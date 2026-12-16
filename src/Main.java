@@ -9,7 +9,7 @@ public class Main {
 
         // 1. Create several students
         Student[] students = {
-                new Student("Miras Nurlybek", "S001", "Computer Science"),
+                new Student("Arystan Smagulov", "S001", "Computer Science"),
                 new Student("Aruzhan Nurlanova", "S002", "Software Engineering"),
                 new Student("Dias Kairov", "S003", "Information Systems"),
                 new Student("Madina Serikova", "S004", "Data Science"),
